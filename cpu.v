@@ -1,3 +1,8 @@
+// Pavel Novák
+// Completed on 11/11/2024
+// github.com/Pavel-N
+
+
 `default_nettype none
 
 module processor(
@@ -97,7 +102,7 @@ module GPRSet (
         end
     end
 
-    // Read
+    // Read - NOTE: Register x0 has always value '0' as per RISC-V standard
     assign RD1 = A1 == 0 ? 0 : all_registers[A1];
     assign RD2 = A2 == 0 ? 0 : all_registers[A2];
 
@@ -212,12 +217,12 @@ endmodule
 
 module ControlUnit (
     input      [31:0] instruction,  // 32bit instruction
-    output reg        BranchBxx,    // 
-    output reg        BranchJal,    // 
-    output reg        BranchJalr,   // 
+    output reg        BranchBxx,    // Conditional Jump
+    output reg        BranchJal,    // Jump And Link
+    output reg        BranchJalr,   // Jump And Link Register (target address is in register)
     output reg        RegWrite,     // Enable writing to register
-    output reg        MemToReg,     // 
-    output reg        MemWrite,     // 
+    output reg        MemToReg,     // Memory output for write-back (Memory or ALU result)
+    output reg        MemWrite,     // Enable storing to memory
     output reg  [3:0] ALUControl,   // What operation should ALU perform
     output reg        ALUSrc,       // Is one of ALU inputs an immidiate (1 = from ImmExtract)
     output reg  [6:0] ImmControl    // Type of instruction - so ImmExtract knows where is immidiate value in instruction
